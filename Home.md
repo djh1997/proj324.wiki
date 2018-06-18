@@ -1,6 +1,6 @@
 # **Final Year Project**
 
-![pi0toChroma logo](https://git.djh1997.uk/pi0toChroma.svg)
+![pi0toChroma logo](http://git.djh1997.uk/pi0toChroma.svg)
 
 By David Joseph Hawkins
 
@@ -8,11 +8,13 @@ Student no:10526354
 
 School of Computing, Electronics and Engineering.
 
-A report covering the theory design build and testing of a pair of dynamic sunglasses, submitted to the University of Plymouth in partial fulfilment for the degree of BEng(Hons) Electrical and Electronic Engineering.
+A report covering the theory, design, build and testing of a pair of dynamic sunglasses. Submitted to the University of Plymouth in partial fulfilment for the degree of BEng(Hons) Electrical and Electronic Engineering.
 
 ## Acknowledgements
 
-A special thanks go to my family, technical support staff, The Writing Cafe, Philip Culverhouse and Nicholas Outram.
+A special thanks goes to my family, technical support staff, The Writing Cafe,  Philip Culverhouse and Nicholas Outram.
+
+A thanks also goes to the makers of GitHub, GitGuardian, Telegram, Draw.io, Atom, GanttProject, Scikit-image, Etcher.io and Inkscape for their great services/software.
 
 <!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
@@ -89,37 +91,39 @@ This is the criteria that the project aims to meet, to feel as though the projec
 
 The project was inspired by Linus tech tips video[^1] about the IBuyPower Snowblind case[^2]. It was then that the idea for reactive sunglasses using LCD was formed. While researching to see if this had already been done, ctrl-one glasses were discovered and have similarly been created[^3].
 
-The ctrl-one product starts down the same path as this project would like to take but are binary whereas this project aims for different levels of tinting and active shading. To achieve this it will be required to use an LCD panel with pixels instead of a single panel. Also, the ctrl-one products main unique selling points is the sub 0.1 second light to dark time[^4]; which will ideally be surpassed. The other advantage this product will have over ctrl-one will be cost since, ctrl-one costs $299, while this product aims to be priced under £100[^5] (set by the budget limit).
+The ctrl-one product starts down the same path as this project would like to take but are binary whereas this project aims for different levels of tinting and active shading. To achieve this it will be required to use an LCD panel with pixels instead of a single panel. Also, one of the ctrl-one products main unique selling points is the sub 0.1 second light to dark time[^4]; which will ideally be surpassed. The other advantage this product will have over ctrl-one will be cost since, ctrl-one costs $299, while this product aims to be priced under £100[^5] (set by the budget limit).
 
 ## Plan
 
 The products above, along with Paul Davey's lectures last year inspired the idea.
 
-The plan is to use two LCD's with the backlight removed, to create dimmable panels in front of the users eyes. Then eventually a camera will added to create multiple point controls which will block bright spots such as projectors and sunlight thus, dimming them to reduce squinting.
+The plan is to use two LCD's with the backlight removed, to create dimmable panels in front of the users eyes. Then eventually a camera will be added to create multiple point controls which will block bright spots such as projectors and sunlight thus, dimming them to reduce squinting.
 
 ### Potential issues
 
--   IO speed, depending on the solutions used in the project could end up running into IO speed bottle necks affecting frame rate.
+-   IO speed, depending on the solutions used in the project, could end up being an issue with bottle necks affecting frame rate.
 -   Frame rate for the active points would need to be fairly high to stop nauseating effects.
--   Camera distortion, a camera with little to no distortion would ideally be to used since this would make image processing easier.
+-   Camera distortion, a camera with little to no distortion would ideally be used since this would make image processing easier.
 -   Field of view, having a similar FoV would be useful since a camera with smaller FoV would end up wasting the edge of the LCD.
 -   Aspect ratio, mismatch of aspect ratios without the use of accelerometers for predictive tracking could cause issues.
 
 ### Timeline
 
-![gantt](https://git.djh1997.uk/Gantt/gantt.png)
+![gantt](http://git.djh1997.uk/Gantt/gantt.png)
+
+A gantt chart was made using GanttProject[^6]
 
 # Design Mock-up
 
-![final mock-up design image](https://git.djh1997.uk/final_design_plan.svg)
+![final mock-up design image](http://git.djh1997.uk/final_design_plan.svg)
 
-So, once the backlight was removed from the LCD's they can mount them into the frame. Then they can begin to be controlled by adjusting the contrast/pixel density to make them dim using a button.
+So, once the backlight was removed from the LCD's they can mount them into the frame. Then the LCDs can begin to be controlled by adjusting the contrast/pixel density to make them dim using a button.
 
 After which an LDR can be added to automate the brightness selection, the manual adjust however will be left in, at which point the button can still be used to switch between the different sensitivity levels.
 
 Next a camera will be added to the system so that the system can detect bright points, hence make a matching point darker on the lens.
 
-At which point the buttons can be used so that you can switch between different modes. The final additional feature that will added is some intelligence on the camera side to ignore certain circumstances such as car tail/headlights.
+At which point the buttons can be used so that you can switch between different modes. The final additional feature that will be added is some intelligence on the camera side to ignore certain circumstances such as car tail/headlights.
 
 # Report
 
@@ -127,33 +131,35 @@ At which point the buttons can be used so that you can switch between different 
 
 ### VHDL/FPGA(de0nano) vs. arm(STM32 vs. RPI)
 
-For the compute unit the main options available are arm or FPGA. Theoretically the FPGA will have higher parallel thought put for the camera to LCD interface. Although arm will have image processing libraries which will expedite the prototyping process. The other main advantage with arm is the reduced cost.
+For the compute unit the main options available are arm or FPGA. Theoretically the FPGA will have higher parallel though put for the camera to LCD interface. Although arm will have image processing libraries which will expedite the prototyping process. The other main advantage with arm is the reduced cost.
 
 | Component | Quantity | Price(£)       | Component type | Chosen |
 | --------- | -------- | -------------- | -------------- | ------ |
-| pi zero w | 1        | 9.60           | compute        | yes    |
+| pi 0 w    | 1        | 9.60           | compute        | yes    |
 | pi 3      | 1        | 35             | compute        | no     |
 | STM32     | 1        | 18.11          | compute        | no     |
 | de0nano   | 1        | 67.16 to 84.46 | compute        | no     |
 
-I'm leaning towards the arm side since the camera will likely be 30-60 fps. I believe that an arm  chip will be quick enough. Also it will have better support for interfacing the camera and LCD; the STM boards have analogue IO for the LDR and contrast for the LCD
+I'm leaning towards the arm side since the camera will likely be 30-60 fps. I believe that an arm  chip will be quick enough. Also it will have better support for interfacing the camera and LCD; the STM boards have analogue IO for the LDR and contrast for the LCD.
 
 After talking to supervisors and lab technicians they both recommended the raspberry pi as the platform. This recommendation is because of the price point of the zero w and the zero cam being so low as well as, the large product support for the increased range of screens possible. The only issue with this will be the fact the pi doesn't have analogue IO so the dimming of the LCD will be harder but this should be easily worked around.
 
+The other advantage of the raspberry pi 0 is it has a file system and wifi so code can be remotely deployed once it is connected. This will make the development cycle much quicker.
+
 ## Camera
 
-| Component      | Quantity | Price(£)        | Component type | Chosen |
-| -------------- | -------- | --------------- | -------------- | ------ |
-| pi zero camera | 1        | 15              | camera         | yes    |
-| pi camera      | 1        | 24              | camera         | no     |
-| ov7670         | 1        | 5 to 10         | camera         | no     |
-| ov7720         | 1        | .50 from ps eye | camera         | no     |
+| Component   | Quantity | Price(£)        | Component type | Chosen |
+| ----------- | -------- | --------------- | -------------- | ------ |
+| pi 0 camera | 1        | 15              | camera         | yes    |
+| pi camera   | 1        | 24              | camera         | no     |
+| ov7670      | 1        | 5 to 10         | camera         | no     |
+| ov7720      | 1        | .50 from ps eye | camera         | no     |
 
-The options for the camera were good but the pi zero camera was picked, since it had the best compromise between cost and libraries[^6].
+The options for the camera were good but the pi 0 camera was picked, since it had the best compromise between cost and libraries[^7].
 
 ## LCD
 
-LCD's will be used to reduce the amount of light reaching the users eyes. The way an LCD works is like a stain glasses window with a frosted glasses window and bight light behind. But with an LCD you can change the colour and brightness of the stain. This is the effect that will be used do dynamically adjust the amount of light reaching the users eyes.
+LCD's will be used to reduce the amount of light reaching the users eyes. The way an LCD works is like a stain glasses window with a frosted glasses window and bright light behind. But with an LCD you can change the colour and brightness of the stain. This is the effect that will be used to dynamically adjust the amount of light reaching the users eyes.
 
 | Component                  | Quantity | Price(£)       | Component type | Chosen |
 | -------------------------- | -------- | -------------- | -------------- | ------ |
@@ -161,13 +167,13 @@ LCD's will be used to reduce the amount of light reaching the users eyes. The wa
 | DD-12864YO-3A              | 2        | 16.12          | lens           | no     |
 | AF 1.8" TFT ST7735R driver | 2        | 10             | lens           | yes    |
 
-The adafruit 1.8" TFT ST7735R is going to be the best option since its the best size for the lenses. Also there are drivers[^7] available for the raspberry pi.
+The adafruit 1.8" TFT ST7735R is going to be the best option since it's the best size for the lenses. Also there are drivers[^8] available for the raspberry pi.
 
 ### Theory
 
-![LCD workings](https://git.djh1997.uk/lcd/lcdworkings.png)
+![LCD workings](http://git.djh1997.uk/lcd/lcdworkings.png)
 
-In this diagram from Paul Davey's lecture[^8] on LCD's last year, you can see the inner workings of an individual pixel.
+In this diagram from Paul Davey's lecture[^9] on LCD's last year, you can see the inner workings of an individual pixel.
 
 This works like so;
 
@@ -177,7 +183,7 @@ This works like so;
 4.  The polarized light passes through the transparent pixel electrode.
 5.  Because the light is polarized in the horizontal plane, it passes through the front horizontal polariser.
 
-This is the effect that will be used reduce the amount of light reaching the users eyes.
+This is the effect that will be used to reduce the amount of light reaching the users eyes.
 
 ### Wiring
 
@@ -198,28 +204,30 @@ After this, the entire screen was set to one tint, then changed to a different t
 
 This will cause issues since the SPI is already at the max speed.
 
+It was also tried to consolidate/disconnect the grounds of the LCD but this caused issues so the wiring was returned to the original configuration.
+
 ## FoV
 
-![image](https://git.djh1997.uk/lcd/fov.svg)
+![image](http://git.djh1997.uk/lcd/fov.svg)
 
-Field of view(FoV) is the area that you can can see. It is normally measured in degrees. For simple mapping it is required that the FoV of the camera and LCD to be the same. Other issues include;
+Field of view(FoV) is the area that you can see. It is normally measured in degrees. For simple mapping it is required that the FoV of the camera and LCD to be the same. Other issues include;
 
 Aspect ratio
-![image](https://git.djh1997.uk/lcd/aspectration.svg)
+![image](http://git.djh1997.uk/lcd/aspectration.svg)
 
 Distortion
-![image](https://git.djh1997.uk/lcd/distortion.png)
+![image](http://git.djh1997.uk/lcd/distortion.png)
 
 ### LCD
 
-![image](https://git.djh1997.uk/lcd/lcdfovcalc.png)
+![image](http://git.djh1997.uk/lcd/lcdfovcalc.png)
 160x128 pixels
 
 98.8 degrees horizontal, 86.05 degrees vertical field of view
 
-128/86.05 = 1.48 vertical pixels per degree
+$$ { \frac {128} {86.05}} = 1.48 \text{ vertical pixels per degree}$$
 
-160/98.8 = 1.62 horizontal pixels per degree
+$$ { \frac {160} {98.8}} = 1.62 \text{ horizontal pixels per degree}$$
 
 ### Camera
 
@@ -227,9 +235,9 @@ Distortion
 
 53.50 degrees horizontal, 41.41 degrees vertical field of view
 
-1944/41.41 = 46.95 vertical pixels per degree
+$$ { \frac {1944} {41.41}} = 46.95 \text{ vertical pixels per degree}$$
 
-160/98.8 = 48.45 vertical pixels per degree
+$$ { \frac {160} {98.8}} = 48.45 \text{ vertical pixels per degree}$$
 
 So, this will cause issues since the dot placed on the LCD will end up in the wrong place without scaling.
 
@@ -237,15 +245,15 @@ So, this will cause issues since the dot placed on the LCD will end up in the wr
 
 The frame was cut by a laser cutter since this would be more cost and time effective. Also glasses frames tend to be fairly 2-dimensional. In the following image you can see the design iterations.
 
-![image](https://git.djh1997.uk/frame/devcycle.png)
+![image](http://git.djh1997.uk/frame/devcycle.png)
 
 The initial idea was to heat the acrylic and bend at the red line, meaning that you wouldn't be able to fold them.
 
 The next idea was another fixed design, but with a simpler shape. It was decided to go with this idea rather than the former so this was the first iteration that actually got cut. It was found that the lens was going to be too close to the eye and the ribbon cable from the lens was going to dig in to the brow of users nose. This was solved in the third iteration by making the increasing distance between the top of the frame and the top of the nose support. This forced the user to wear the glasses further down their nose.
 
-After this, a hinging mechanism was designed and the curves re-added to make the glasses more comfortable. A mounting bracket for the camera was also added. This was the frame that cut and used for most of the prototyping phase of the project.
+After this, a hinging mechanism was designed and the curves re-added to make the glasses more comfortable. A mounting bracket for the camera was also added. This was the frame that was cut and used for most of the prototyping phase of the project.
 
-For the next two designs I was contemplating adding a backing plate to the pi mount and also adding a mount for the capacitive touch sensor. This design was never cut since the pi 0 needs clearance for the solder of the pin headers. Also the backing might have added too much weight. The design of the hinge was furthered by squaring off one ends to make it more ridged and adding a hole to hold it together.
+For the next two designs the plan was to add a backing plate to the pi mount and also adding a mount for the capacitive touch sensor. This design was never cut since the pi 0 needs clearance for the solder of the pin headers. Also the backing might have added too much weight. The design of the hinge was furthered by squaring off one of the ends to make it more rigid, adding a hole to hold it together this also serves to adjust the resistance of the arms.
 
 ## Blob Detection
 
@@ -253,21 +261,29 @@ The initial idea for blob detection was to import the grey scale image as a matr
 
 Installation of opencv for image processing was attempted but the install failed. After speaking to a supervisor he confirmed that opencv was too overpowered for my project.
 
-More research was then done around low power blob detection in python. Skimage[^9] (a library for python) was then found which has a function for Determinant of Hessian(DoH) blob detection. This was lightweight, meaning it would be quick enough for image processing. The only remaining issue was getting the image from the camera into the right format. Skimage has a built in numpy array converter which was fortunate since the DoH blob detection needs a numpy array to function.
+More research was then done around low power blob detection in python. Skimage[^10] (a library for python) was then found which has a function for Determinant of Hessian(DoH) blob detection. This was lightweight, meaning it would be quick enough for image processing. The only remaining issue was getting the image from the camera into the right format. Skimage has a built in numpy array converter which was fortunate since the DoH blob detection needs a numpy array to function.
 
 With this working an image from the camera passed to the program, which saved the image with a circle around the blob to test the accuracy of the system.
 
-![blob circle](https://git.djh1997.uk/log/blobbounding2.png)
+![blob circle](http://git.djh1997.uk/log/blobbounding2.png)
 
 I then connected the LCD and got blob detection working with that.
 
-![blob LCD](https://git.djh1997.uk/log/IMG_1190.JPG)
+![blob LCD](http://git.djh1997.uk/log/IMG_1190.JPG)
+
+Next the code was optimised, by reducing the resolution of the camera feed and adjusting the sensitivity of the blob detection. This improved the blob finding time from 25-30 seconds down to 0.03 seconds.
 
 ## Telegram
 
 Then shades.py (the file that controls the LCD and camera) and telegrambot.py (the script that enables remote control via a chat client bot) were converted to work together. This involved more work than was initially anticipated, since passing variables around wasn't as easy as hoped.
 
-It was decided that telegram would be used to add remote control, so that you could adjust the colour of the tint [remote control](https://t.me/smartsheadsfypbot).
+It was decided that telegram[^11] would be used to add remote control, so that you could adjust the colour of the tint [remote control](https://t.me/smartsheadsfypbot).
+
+After telegram was integrated, the security on an open chat bot was a big concern but after some looking through the documentation, admin only access was found.[^12] This was then implemented using a list of admin id's and a toggle for less important settings.
+
+An inline keyboard was also added for picking between a set of options.
+
+![telegram](http://git.djh1997.uk/telegram.png)
 
 ### Commands
 
@@ -317,7 +333,7 @@ After the entire system was working a 5 button capacitive touch sensor was bough
 
 For the final design only three buttons were used since the frame was beginning to get a bit cluttered with wires and boards.
 
-![buttonlocations](https://git.djh1997.uk/frame/buttonlocations.svg)
+![buttonlocations](http://git.djh1997.uk/frame/buttonlocations.svg)
 
 It was also decided that it would be best to keep all the buttons on one side of the frame, since the capacitive touch sensitivity was a bit to high and you couldn't change it on this board. This meant you're less likely to have accidental readings from touching the wire if the wires are kept short and tucked out of the way.
 
@@ -341,7 +357,9 @@ Later Alex Baron suggested wrapping the sensor wire in thin pieces of wire to sh
 
 All of the stage criteria were met except reaction to headlights. It was decided that this wasn't a good idea, since this could interfere with the drivers sight, so this mode will be left out. Other safety features added were resetting when you held any mode button. Except for a catastrophic error, the system is fail safe not deadly meaning it clears the LCD before exiting.
 
-Finally an install script was made for the dependencies so that they would all be installed an configured correctly.
+Finally an install script was made for the dependencies so that they would all be installed and configured correctly.
+
+![final flowchart](http://git.djh1997.uk/flowchart.svg)
 
 ## Budget
 
@@ -352,12 +370,12 @@ Finally an install script was made for the dependencies so that they would all b
 | [pi0 camera](https://thepihut.com/collections/raspberry-pi-camera/products/zerocam-camera-for-raspberry-pi-zero)                | 15    | 1        | 15    |
 | [pi0 pibow](http://cpc.farnell.com/pimoroni/pim258/pibow-zero-w-case/dp/SC14550?st=pibow%20cases)                               | 4.19  | 1        | 4.19  |
 | [pi0 metal case](http://cpc.farnell.com/kksb/110221b/metal-case-for-raspberry-pi-zero/dp/SC14486)                               | 3.99  | 1        | 3.99  |
-| [hdmi to dvi-d](http://cpc.farnell.com/pro-signal/psg04003/lead-hdmi-m-dvi-24-1-m-1m/dp/AV25309?st=hdmi%20to%20dvi)             | 2.87  | 1        | 2.87  |
-| [usb ammeter](https://www.rapidonline.com/voltcraft-pm-37-digital-usb-power-meter-64-2822)                                     | 7.26  | 1        | 7.26  |
-| [capacitive sensor](https://www.rapidonline.com/adafruit-1362-standalone-5-pad-capacitive-touch-sensor-breakout-73-5337)         | 7.48  | 1        | 7.48  |
+| [hdmi to dvi-d](http://cpc.farnell.com/pro-signal/psg04003/lead-hdmi-m-dvi-24-1-m-1m/dp/AV25309?st=hdmi%20to%20dvi)             | 2.35  | 1        | 2.35  |
+| [usb ammeter](https://www.rapidonline.com/voltcraft-pm-37-digital-usb-power-meter-64-2822)                                      | 7.26  | 1        | 7.26  |
+| [capacitive sensor](https://www.rapidonline.com/adafruit-1362-standalone-5-pad-capacitive-touch-sensor-breakout-73-5337)        | 7.48  | 1        | 7.48  |
 | veroboard                                                                                                                       | 3.60  | 1/4      | .90   |
-| 64GB Class 10 MicroSDXC UHS-1 Memory Card & SD Adaptor                                                                          | 23.95 | 1        | 23.95 |
-| total                                                                                                                           |       |          | 94.25 |
+| 64GB Class 10 MicroSDXC UHS-1 Memory Card & SD Adaptor                                                                          | 24.95 | 1        | 24.95 |
+| total                                                                                                                           |       |          | 95.72 |
 
 ## Time management
 
@@ -373,13 +391,13 @@ The time management for the project was fairly good except the fact Christmas ho
 | camera            | 15    |
 | total             | 45.34 |
 
-This is considerably less than the existing market, so even with adding the fame and battery it will be cheaper.
+This is considerably less than the existing market, so even with adding the frame and battery it will be cheaper.
 
-Although the current  refresh rate is lower at the moment, With a change of panel and main compute chip the system will be able to run considerably quicker.
+Although the current  refresh rate is lower at the moment, with a change of panel and main compute chip the system will be able to run considerably quicker.
 
 ## Technology readiness level
 
-The project as of this point has met a technology readiness level of at least level 4, even pushing some level 5 criteria as defined by the European Commission[^10].
+The project as of this point has met a technology readiness level of at least level 4, even pushing some level 5 criteria as defined by the European Commission[^13].
 
 | Level  | Definition                                                                                                                         |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -393,15 +411,15 @@ The project as of this point has met a technology readiness level of at least le
 | TRL 8. | System complete and qualified.                                                                                                     |
 | TRL 9. | Actual system proven in operational environment (competitive manufacturing in the case of key enabling technologies; or in space). |
 
-The European Association of Research and Technology Organisations (EARTO) has a slightly more relevant scale of TRL[^11].
+The European Association of Research and Technology Organisations (EARTO) has a slightly more relevant scale of TRL[^14].
 
-![TRL](https://git.djh1997.uk/TRLPROPODESED.png)
+![TRL](http://git.djh1997.uk/TRLPROPODESED.png)
 
 The project fits this scale better and is also a level 4, with aspects of level 5 according to this scale.
 
 # Future Development
 
-The current setup is mostly a proof of concept. For a full prototype/production model, A chip with high IO rates like a DSLR image processing chip, with a low quality and high frame rate camera with a bare LCD would be used to make the system run faster.
+The current setup is mostly a proof of concept. For a full prototype/production model, a chip with high IO rates like a DSLR image processing chip, with a low quality and high frame rate camera with a bare LCD would be used to make the system run faster.
 
 Because of the image processing chip it would be possible to increase the communication speed, since the IO is the limiting factor on the current setup.
 
@@ -409,15 +427,17 @@ The biggest IO limit at the moment is the LCD, this is because the only reasonab
 
 The other main issue is the fact this system assumes your eyes are always directly behind the LCD. So, for a fully fledged system it would be required that some form of simple eye tracking should be added to compensate for this.
 
-While talking to Martin Slade about the project, one individual mentioned research which could add dynamic prescription[^12]. This would be a good addition to the project as this would make the glasses truly dynamic in the sense of not needing to buy another pair of glasses in the future as, the tint and prescription can be adjusted for users.
+While talking to Martin Slade about the project, one individual mentioned research which could add dynamic prescription[^15]. This would be a good addition to the project as this would make the glasses truly dynamic in the sense of not needing to buy another pair of glasses in the future as, the tint and prescription can be adjusted for users.
 
-**<>** By David Joseph Hawkins using **Atom** and **GitHub**
+![open day](http://git.djh1997.uk/openday.JPG)
+
+**<>** By David Joseph Hawkins using **Atom** and [**GitHub**](https://github.com/djh1997/proj324)
 
 # Appendix
 
 ## Coding languages
 
-![code](https://git.djh1997.uk/wakatime.svg)
+![code](http://git.djh1997.uk/wakatime.svg)
 
 ## Code
 
@@ -1290,16 +1310,22 @@ def sandd():
 
 [^5]:[http://www.e-tintproducts.com/ctrl-eyewear/](http://www.e-tintproducts.com/ctrl-eyewear/)
 
-[^6]:[https://picamera.readthedocs.io/](https://picamera.readthedocs.io/)
+[^6]:[http://www.ganttproject.biz/](http://www.ganttproject.biz/)
 
-[^7]:[https://github.com/cskau/Python_ST7735](https://github.com/cskau/Python_ST7735)
+[^7]:[https://picamera.readthedocs.io/](https://picamera.readthedocs.io/)
 
-[^8]:[https://dle.plymouth.ac.uk/mod/resource/view.php?id=328795#page=5](https://dle.plymouth.ac.uk/mod/resource/view.php?id=328795#page=5)
+[^8]:[https://github.com/cskau/Python_ST7735](https://github.com/cskau/Python_ST7735)
 
-[^9]:[http://scikit-image.org/](http://scikit-image.org/)
+[^9]:[https://dle.plymouth.ac.uk/mod/resource/view.php?id=328795#page=5](https://dle.plymouth.ac.uk/mod/resource/view.php?id=328795#page=5)
 
-[^10]:[https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf](https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf)
+[^10]:[http://scikit-image.org/](http://scikit-image.org/)
 
-[^11]:[http://www.earto.eu/fileadmin/content/03_Publications/The_TRL_Scale_as_a_R_I_Policy_Tool_-_EARTO_Recommendations_-\_Final.pdf#page=7](http://www.earto.eu/fileadmin/content/03_Publications/The_TRL_Scale_as_a_R_I_Policy_Tool_-_EARTO_Recommendations_-_Final.pdf#page=7)
+[^11]:[https://python-telegram-bot.org/](https://python-telegram-bot.org/)
 
-[^12]:[https://www.ttp.com/case-studies/electronic_lenses](https://www.ttp.com/case-studies/electronic_lenses)
+[^12]:[https://github.com/python-telegram-bot/python-telegram-bot/wiki/Code-snippets#restrict-access-to-a-handler-decorator](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Code-snippets#restrict-access-to-a-handler-decorator)
+
+[^13]:[https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf](https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf)
+
+[^14]:[http://www.earto.eu/fileadmin/content/03_Publications/The_TRL_Scale_as_a_R_I_Policy_Tool_-_EARTO_Recommendations_-\_Final.pdf#page=7](http://www.earto.eu/fileadmin/content/03_Publications/The_TRL_Scale_as_a_R_I_Policy_Tool_-_EARTO_Recommendations_-_Final.pdf#page=7)
+
+[^15]:[https://www.ttp.com/case-studies/electronic_lenses](https://www.ttp.com/case-studies/electronic_lenses)
